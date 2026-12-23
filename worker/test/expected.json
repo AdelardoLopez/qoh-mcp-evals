@@ -1160,5 +1160,44 @@
     }
    ]
   }
+ },
+ {
+  "tool": "inventory_summary",
+  "args": {},
+  "expected": {
+   "updated_at": "2026-10-22",
+   "skus": 8,
+   "positions": 16,
+   "below_reorder": 3,
+   "inventory_value": 17595.93,
+   "warehouses": [
+    {
+     "warehouse": "A",
+     "positions": 8,
+     "qty_physical": 987,
+     "inventory_value": 9027.95,
+     "below_reorder": 3
+    },
+    {
+     "warehouse": "B",
+     "positions": 8,
+     "qty_physical": 1103,
+     "inventory_value": 8567.98,
+     "below_reorder": 0
+    }
+   ]
+  }
+ },
+ {
+  "tool": "restock_prompt",
+  "args": {},
+  "expected": "Prepara el informe de reposición semanal de los almacenes A y B.\n1. Llama a show_warehouse_3d con focus=\"low_stock\" para obtener las posiciones bajo mínimos y mostrarlas.\n2. Haz una tabla con: SKU, descripción, almacén, stock físico, punto de reposición y unidades que faltan (units_short), de más urgente a menos (ratio ascendente).\n3. Para cada SKU de la tabla, llama a get_stock sin almacén. Si el otro almacén tiene stock físico por encima de su punto de reposición, propón un traspaso en vez de una compra.\n4. Usa solo cifras devueltas por las tools: no calcules ni inventes ninguna. Si no hay posiciones bajo mínimos, dilo en una frase."
+ },
+ {
+  "tool": "restock_prompt",
+  "args": {
+   "warehouse": "a"
+  },
+  "expected": "Prepara el informe de reposición semanal del almacén A.\n1. Llama a show_warehouse_3d con focus=\"low_stock\", warehouse=\"A\" para obtener las posiciones bajo mínimos y mostrarlas.\n2. Haz una tabla con: SKU, descripción, almacén, stock físico, punto de reposición y unidades que faltan (units_short), de más urgente a menos (ratio ascendente).\n3. Para cada SKU de la tabla, llama a get_stock sin almacén. Si el otro almacén tiene stock físico por encima de su punto de reposición, propón un traspaso en vez de una compra.\n4. Usa solo cifras devueltas por las tools: no calcules ni inventes ninguna. Si no hay posiciones bajo mínimos, dilo en una frase."
  }
 ]

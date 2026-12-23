@@ -110,10 +110,26 @@ cloudflared tunnel --url http://127.0.0.1:8000 --http-host-header 127.0.0.1:8000
 
 El túnel no tiene autenticación: úsalo solo con estos datos sintéticos y ciérralo al terminar.
 
+### Las tres primitivas de MCP
+
+El servidor de la app usa las tres primitivas, cada una controlada por alguien distinto:
+
+| Primitiva | La controla | En este servidor |
+|---|---|---|
+| **Tools** | El modelo | Las 4 tools del agente evaluado + `show_warehouse_3d` |
+| **Resources** | La aplicación | `qoh://summary` (agregado por almacén) y `qoh://sku/{sku}` (misma salida que `get_stock`) |
+| **Prompts** | El usuario | `weekly_restock_report(warehouse?)`: informe de reposición con propuesta de traspaso entre almacenes |
+
+- **El inventario se expone como resumen, no completo:** con decenas de miles de SKUs, un snapshot entero
+  no cabría en el contexto. El detalle se pide SKU a SKU con el template o con las tools.
+- **Los tests cruzan primitivas:** el valor del resumen cuadra con `get_stock` SKU a SKU, el resource de SKU
+  es idéntico a la tool, y el prompt solo puede nombrar tools que el servidor anuncia (si una se renombra,
+  el test falla en vez de romperse el prompt en silencio).
+
 ### Versión pública (Cloudflare Workers)
 
 `worker/` es la misma MCP App portada a JavaScript para tener una dirección fija, sin túnel. Usa el mismo HTML y
-el mismo CSV, y 19 casos comprueban que cada tool responde exactamente lo mismo que la versión Python.
+el mismo CSV, y 22 casos comprueban que cada tool, el resumen y el prompt responden exactamente lo mismo que la versión Python.
 
 ```bash
 cd worker && npm install && npm test && npm run dev    # http://127.0.0.1:8787/mcp

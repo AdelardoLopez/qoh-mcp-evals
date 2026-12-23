@@ -1,6 +1,6 @@
 // Versión pública de la MCP App en Cloudflare Workers: sin estado, solo lectura y solo datos sintéticos.
 import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { z } from "zod";
 import view from "../../app/warehouse-3d.html";
@@ -47,6 +47,22 @@ function buildServer() {
   }, run("list_low_stock"));
   registerAppResource(s, "Almacén QoH 3D", VIEW, { description: "Vista interactiva de show_warehouse_3d" }, async () => ({
     contents: [{ uri: VIEW, mimeType: RESOURCE_MIME_TYPE, text: view, _meta: { ui: { prefersBorder: true } } }],
+  }));
+  const json = (uri, data) => ({ contents: [{ uri: uri.href, mimeType: "application/json", text: JSON.stringify(data) }] });
+  s.registerResource("inventory_summary", "qoh://summary", {
+    title: "Resumen del inventario", mimeType: "application/json",
+    description: "Agregado por almacén: posiciones, unidades, valor y posiciones bajo mínimos.",
+  }, async (uri) => json(uri, tools.inventory_summary()));
+  s.registerResource("sku_stock", new ResourceTemplate("qoh://sku/{sku}", { list: undefined }), {
+    title: "Stock de un SKU", mimeType: "application/json",
+    description: "Misma salida que la tool get_stock, para adjuntarla como contexto.",
+  }, async (uri, { sku }) => json(uri, tools.get_stock({ sku: String(sku).slice(0, 40) })));
+  s.registerPrompt("weekly_restock_report", {
+    title: "Informe de reposición semanal",
+    description: 'Qué reponer esta semana. Argumento opcional: almacén "A" o "B".',
+    argsSchema: { warehouse: wh },
+  }, ({ warehouse }) => ({
+    messages: [{ role: "user", content: { type: "text", text: tools.restock_prompt({ warehouse }) } }],
   }));
   return s;
 }

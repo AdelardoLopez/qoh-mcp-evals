@@ -1,4 +1,4 @@
-// Las mismas 5 tools que qoh_app_server.py. test/parity.test.js comprueba que dan las mismas cifras.
+// Las mismas 5 tools, el resumen y el prompt que qoh_app_server.py. test/parity.test.js comprueba que dan las mismas cifras.
 const round = (x, d) => Math.round((x + Number.EPSILON) * 10 ** d) / 10 ** d;
 
 export function parse(csv) {
@@ -54,6 +54,38 @@ export function makeTools(rows) {
       return { result: Object.entries(by).filter(([, p]) => p.A != null && p.B != null && p.A !== p.B)
         .map(([sku, p]) => ({ sku, price_A: p.A, price_B: p.B, diff: round(Math.abs(p.A - p.B), 2) }))
         .sort((a, b) => b.diff - a.diff) };
+    },
+    inventory_summary() {
+      const warehouses = [...new Set(rows.map((r) => r.warehouse))].sort().map((wh) => {
+        const rs = inWh(wh);
+        return {
+          warehouse: wh, positions: rs.length,
+          qty_physical: rs.reduce((s, r) => s + r.qty_physical, 0),
+          inventory_value: round(rs.reduce((s, r) => s + round(r.qty_physical * r.price, 2), 0), 2),
+          below_reorder: rs.filter((r) => r.qty_physical < r.reorder_point).length,
+        };
+      });
+      return {
+        updated_at: rows.map((r) => r.updated_at).sort().at(-1) ?? "",
+        skus: new Set(rows.map((r) => r.sku)).size, positions: rows.length,
+        below_reorder: warehouses.reduce((s, w) => s + w.below_reorder, 0),
+        inventory_value: round(warehouses.reduce((s, w) => s + w.inventory_value, 0), 2),
+        warehouses,
+      };
+    },
+    restock_prompt({ warehouse = "" } = {}) {
+      const wh = (warehouse ?? "").trim().toUpperCase();
+      if (!["", "A", "B"].includes(wh)) throw new Error('warehouse debe ser "A", "B" o vacío');
+      const scope = wh ? `del almacén ${wh}` : "de los almacenes A y B";
+      const args = wh ? `focus="low_stock", warehouse="${wh}"` : 'focus="low_stock"';
+      return `Prepara el informe de reposición semanal ${scope}.\n`
+        + `1. Llama a show_warehouse_3d con ${args} para obtener las posiciones bajo mínimos y mostrarlas.\n`
+        + "2. Haz una tabla con: SKU, descripción, almacén, stock físico, punto de reposición y "
+        + "unidades que faltan (units_short), de más urgente a menos (ratio ascendente).\n"
+        + "3. Para cada SKU de la tabla, llama a get_stock sin almacén. Si el otro almacén tiene stock "
+        + "físico por encima de su punto de reposición, propón un traspaso en vez de una compra.\n"
+        + "4. Usa solo cifras devueltas por las tools: no calcules ni inventes ninguna. "
+        + "Si no hay posiciones bajo mínimos, dilo en una frase.";
     },
     list_low_stock({ limit = 10 } = {}) {
       return { result: rows.filter((r) => r.reorder_point > 0)

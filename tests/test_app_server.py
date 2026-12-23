@@ -59,3 +59,57 @@ def test_worker_fixture_is_current():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     assert json.loads((path.parent / "expected.json").read_text(encoding="utf-8")) == mod.expected()
+
+
+# --- Resources y prompts: las tres primitivas de MCP ----------------------------------
+
+def test_three_primitives_are_listed():
+    async def go(c):
+        return (await c.list_tools(), await c.list_resources(),
+                await c.list_resource_templates(), await c.list_prompts())
+    tools, res, templates, prompts = call(go)
+    assert "show_warehouse_3d" in {t.name for t in tools.tools}
+    assert "qoh://summary" in {str(r.uri) for r in res.resources}
+    assert "qoh://sku/{sku}" in {t.uri_template for t in templates.resource_templates}
+    assert "weekly_restock_report" in {p.name for p in prompts.prompts}
+
+
+def read_json(uri):
+    return json.loads(call(lambda c: c.read_resource(uri)).contents[0].text)
+
+
+def test_summary_matches_tools():
+    s = read_json("qoh://summary")
+    rows = qoh._load()
+    assert s["positions"] == len(rows) and s["skus"] == len({r["sku"] for r in rows})
+    assert s["below_reorder"] == sum(r["ratio"] < 1 for r in qoh.list_low_stock(100)) == 3
+    for w in s["warehouses"]:  # el valor agregado cuadra con get_stock, SKU a SKU
+        value = sum(x["inventory_value"] for sku in {r["sku"] for r in rows}
+                    for x in qoh.get_stock(sku, w["warehouse"]).get("warehouses", []))
+        assert w["inventory_value"] == round(value, 2)
+    assert s["inventory_value"] == round(sum(w["inventory_value"] for w in s["warehouses"]), 2)
+
+
+def test_sku_resource_equals_tool():
+    assert read_json("qoh://sku/CBL-1042") == qoh.get_stock("CBL-1042")
+    assert read_json("qoh://sku/XYZ-9999")["found"] is False
+
+
+def prompt_text(args):
+    res = call(lambda c: c.get_prompt("weekly_restock_report", args))
+    assert len(res.messages) == 1 and res.messages[0].role == "user"
+    return res.messages[0].content.text
+
+
+def test_prompt_only_names_existing_tools():
+    tools = {t.name for t in call(lambda c: c.list_tools()).tools}
+    for args in ({}, {"warehouse": "A"}):
+        named = re.findall(r"[Ll]lama a (\w+)", prompt_text(args))
+        assert named and set(named) <= tools
+
+
+def test_prompt_scopes_warehouse():
+    assert 'warehouse="B"' in prompt_text({"warehouse": "b"})
+    assert "warehouse=" not in prompt_text({}) and "A y B" in prompt_text({})
+    with pytest.raises(Exception):
+        prompt_text({"warehouse": "C"})

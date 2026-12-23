@@ -2,7 +2,10 @@
 
 Servidor aparte a propósito: el agente evaluado usa `qoh_mcp_server.py`, y añadirle
 una quinta tool cambiaría el sistema medido e invalidaría los resultados del README.
-Aquí se reutilizan sus tools y se añade `show_warehouse_3d`, con vista interactiva.
+Aquí se reutilizan sus tools y se añaden las otras dos primitivas de MCP:
+  - tool `show_warehouse_3d`, con vista interactiva       (la decide el modelo)
+  - resources `qoh://summary` y `qoh://sku/{sku}`          (los adjunta la aplicación)
+  - prompt `weekly_restock_report`                         (lo elige el usuario)
 
     python qoh_app_server.py                 # stdio
     python qoh_app_server.py --http          # http://127.0.0.1:8000/mcp
@@ -11,6 +14,7 @@ Requiere el SDK mcp 2.x:  pip install -r requirements-app.txt
 """
 
 import argparse
+import json
 from pathlib import Path
 from typing import Literal, TypedDict
 
@@ -77,6 +81,48 @@ def show_warehouse_3d(focus: Literal["all", "low_stock"] = "all",
     }
 
 
+def inventory_summary() -> dict:
+    """Agregado del inventario: lo que cabe en contexto aunque haya miles de SKUs."""
+    rows = qoh._load()
+    warehouses = []
+    for wh in sorted({r["warehouse"] for r in rows}):
+        rs = [r for r in rows if r["warehouse"] == wh]
+        warehouses.append({
+            "warehouse": wh,
+            "positions": len(rs),
+            "qty_physical": sum(r["qty_physical"] for r in rs),
+            "inventory_value": round(sum(round(r["qty_physical"] * r["price"], 2) for r in rs), 2),
+            "below_reorder": sum(r["qty_physical"] < r["reorder_point"] for r in rs),
+        })
+    return {
+        "updated_at": max((r["updated_at"] for r in rows), default=""),
+        "skus": len({r["sku"] for r in rows}),
+        "positions": len(rows),
+        "below_reorder": sum(w["below_reorder"] for w in warehouses),
+        "inventory_value": round(sum(w["inventory_value"] for w in warehouses), 2),
+        "warehouses": warehouses,
+    }
+
+
+def restock_prompt(warehouse: str = "") -> str:
+    """Texto del prompt de reposición. Solo nombra tools que existen (lo comprueba un test)."""
+    wh = (warehouse or "").strip().upper()
+    if wh not in ("", "A", "B"):
+        raise ValueError('warehouse debe ser "A", "B" o vacío')
+    scope = f"del almacén {wh}" if wh else "de los almacenes A y B"
+    args = f'focus="low_stock", warehouse="{wh}"' if wh else 'focus="low_stock"'
+    return (
+        f"Prepara el informe de reposición semanal {scope}.\n"
+        f"1. Llama a show_warehouse_3d con {args} para obtener las posiciones bajo mínimos y mostrarlas.\n"
+        "2. Haz una tabla con: SKU, descripción, almacén, stock físico, punto de reposición y "
+        "unidades que faltan (units_short), de más urgente a menos (ratio ascendente).\n"
+        "3. Para cada SKU de la tabla, llama a get_stock sin almacén. Si el otro almacén tiene stock "
+        "físico por encima de su punto de reposición, propón un traspaso en vez de una compra.\n"
+        "4. Usa solo cifras devueltas por las tools: no calcules ni inventes ninguna. "
+        "Si no hay posiciones bajo mínimos, dilo en una frase."
+    )
+
+
 apps.add_html_resource(VIEW_URI, VIEW_PATH.read_text(encoding="utf-8"),
                        title="Almacén QoH 3D", prefers_border=True)
 
@@ -84,6 +130,26 @@ mcp = MCPServer("qoh-stock-3d", extensions=[apps])
 for tool in (qoh.get_stock, qoh.list_stock_discrepancies,
              qoh.list_price_discrepancies, qoh.list_low_stock):
     mcp.tool()(tool)
+
+
+@mcp.resource("qoh://summary", name="inventory_summary", title="Resumen del inventario",
+              description="Agregado por almacén: posiciones, unidades, valor y posiciones bajo mínimos.",
+              mime_type="application/json")
+def summary_resource() -> str:
+    return json.dumps(inventory_summary(), ensure_ascii=False)
+
+
+@mcp.resource("qoh://sku/{sku}", name="sku_stock", title="Stock de un SKU",
+              description="Misma salida que la tool get_stock, para adjuntarla como contexto.",
+              mime_type="application/json")
+def sku_resource(sku: str) -> str:
+    return json.dumps(qoh.get_stock(sku), ensure_ascii=False)
+
+
+@mcp.prompt(name="weekly_restock_report", title="Informe de reposición semanal",
+            description='Qué reponer esta semana. Argumento opcional: almacén "A" o "B".')
+def weekly_restock_report(warehouse: str = "") -> str:
+    return restock_prompt(warehouse)
 
 
 if __name__ == "__main__":

@@ -18,6 +18,7 @@ CASES = [
     ("get_stock", {"sku": " cbl-1042 ", "warehouse": "B"}), ("get_stock", {"sku": "XYZ-9999"}),
     ("list_stock_discrepancies", {}), ("list_stock_discrepancies", {"min_diff": 10, "warehouse": "A"}),
     ("list_price_discrepancies", {}), ("list_low_stock", {}), ("list_low_stock", {"limit": 3}),
+    ("inventory_summary", {}), ("restock_prompt", {}), ("restock_prompt", {"warehouse": "a"}),
 ]
 
 
