@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>QoH 3D</title>
+<style>
+:root{--bg:#f5f6f4;--ink:#1d2321;--dim:#5b6562;--line:#d5dad7;--low:#c8321f;--btn:#fff}
+:root[data-theme=dark]{--bg:#171b1a;--ink:#eef2f0;--dim:#a0aba7;--line:#343c39;--low:#ff7a63;--btn:#222826}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,sans-serif}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px 0;flex-wrap:wrap}
+h1{font-size:16px;font-weight:650;margin:0}
+h1 b{color:var(--low)}
+.acts{display:flex;gap:6px}
+button{font:inherit;color:inherit;background:var(--btn);border:1px solid var(--line);border-radius:7px;padding:6px 11px;min-height:34px;cursor:pointer}
+button:hover{border-color:var(--dim)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#stage{position:relative;height:340px;overflow:hidden}
+body.full #stage{height:calc(100vh - 190px);min-height:340px}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.tag{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font-size:12px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--bg);border:1px solid var(--line)}
+.tag.low{color:var(--low);border-color:currentColor}
+.tag.wh{border:0;background:none;color:var(--dim);font-size:13px}
+#key{padding:0 14px;color:var(--dim);font-size:12.5px}
+#panel{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 14px 14px;padding-top:10px;border-top:1px solid var(--line);min-height:62px}
+#panel strong{font-weight:650}
+#panel p{margin:2px 0 0;color:var(--dim);font-variant-numeric:tabular-nums}
+#panel .s{color:var(--low)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+[hidden]{display:none!important}
+</style></head><body>
+<header><h1 id="title"></h1><div class="acts">
+<button id="lowBtn" aria-pressed="false"></button><button id="fullBtn" hidden></button></div></header>
+<div id="stage"><canvas id="c"></canvas></div>
+<div id="key"></div>
+<div id="panel" aria-live="polite"></div>
+<script type="module">/*BUNDLE*/</script>
+</body></html>

@@ -1,0 +1,12 @@
+{
+  "name": "qoh-warehouse-3d",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "1.7.5",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "three": "0.188.0"
+  },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

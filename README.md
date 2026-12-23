@@ -88,6 +88,33 @@ evaluador cuando el fallo era de medición, con un arreglo general y un test de 
   de desarrollo ("$6,599.68").
 - Trabajo futuro: normalizar el SKU en la tool (`cbl1042` → `CBL-1042`); hoy lo resuelve el modelo.
 
+## Almacén 3D dentro del chat (MCP App)
+
+`qoh_app_server.py` añade la tool `show_warehouse_3d`, que además de devolver los datos trae una vista
+interactiva ([MCP Apps](https://github.com/modelcontextprotocol/ext-apps)): preguntas "¿qué está bajo
+mínimos?" y el almacén aparece en la conversación, con esos productos en rojo. Al elegir uno, el modelo
+sabe cuál estás mirando, y un botón le pregunta cuánto reponer.
+
+```bash
+pip install -r requirements-app.txt      # requiere el SDK mcp 2.x
+python qoh_app_server.py                 # stdio
+python qoh_app_server.py --http          # http://127.0.0.1:8000/mcp
+```
+
+Para probarlo en Claude como conector personalizado, expón el puerto con un túnel que reescriba el `Host`
+(el SDK rechaza hosts desconocidos con un 421) y añade la URL terminada en `/mcp`:
+
+```bash
+cloudflared tunnel --url http://127.0.0.1:8000 --http-host-header 127.0.0.1:8000
+```
+
+El túnel no tiene autenticación: úsalo solo con estos datos sintéticos y ciérralo al terminar.
+
+- **Servidor aparte a propósito:** los evals miden al agente con 4 tools. Añadir una quinta cambiaría el
+  sistema medido, así que `qoh_mcp_server.py` no se toca y las cifras de arriba siguen siendo válidas.
+- **Los cálculos los hace la tool**, no el modelo ni la vista: ratio, unidades que faltan y recuento.
+- **Sin peticiones externas:** la vista es un único HTML. Se regenera con `cd app && npm install && npm run build`.
+
 ## Lecciones
 
 1. **Analiza los errores antes de tocar el prompt.** En el primer análisis, solo 1 de 5 fallos se
