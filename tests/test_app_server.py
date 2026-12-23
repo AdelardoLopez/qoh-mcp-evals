@@ -47,3 +47,15 @@ def test_low_stock_matches_eval_tool():
 def test_warehouse_filter():
     data = call(lambda c: c.call_tool("show_warehouse_3d", {"warehouse": "B"})).structured_content
     assert {i["warehouse"] for i in data["items"]} == {"B"} and data["below_reorder_count"] == 0
+
+
+def test_worker_fixture_is_current():
+    """El Worker de Cloudflare se compara con estas respuestas: no pueden quedarse viejas."""
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(app.__file__).parent / "worker" / "test" / "make_expected.py"
+    spec = importlib.util.spec_from_file_location("make_expected", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert json.loads((path.parent / "expected.json").read_text(encoding="utf-8")) == mod.expected()

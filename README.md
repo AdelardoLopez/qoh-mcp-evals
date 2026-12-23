@@ -110,6 +110,16 @@ cloudflared tunnel --url http://127.0.0.1:8000 --http-host-header 127.0.0.1:8000
 
 El túnel no tiene autenticación: úsalo solo con estos datos sintéticos y ciérralo al terminar.
 
+### Versión pública (Cloudflare Workers)
+
+`worker/` es la misma MCP App portada a JavaScript para tener una dirección fija, sin túnel. Usa el mismo HTML y
+el mismo CSV, y 19 casos comprueban que cada tool responde exactamente lo mismo que la versión Python.
+
+```bash
+cd worker && npm install && npm test && npm run dev    # http://127.0.0.1:8787/mcp
+npm run deploy                                         # o conectando el repo en Cloudflare (raíz: worker)
+```
+
 - **Servidor aparte a propósito:** los evals miden al agente con 4 tools. Añadir una quinta cambiaría el
   sistema medido, así que `qoh_mcp_server.py` no se toca y las cifras de arriba siguen siendo válidas.
 - **Los cálculos los hace la tool**, no el modelo ni la vista: ratio, unidades que faltan y recuento.

@@ -8,3 +8,4 @@ results/*
 !results/published/
 
 node_modules/
+.wrangler/
