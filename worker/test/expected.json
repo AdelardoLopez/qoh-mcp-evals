@@ -1,0 +1,1164 @@
+[
+ {
+  "tool": "show_warehouse_3d",
+  "args": {},
+  "expected": {
+   "summary": "3 de 16 posiciones por debajo del punto de reposición: CBL-0099 (A): 2 de 30; DCT-3310 (A): 5 de 50; WRP-0012 (A): 8 de 40.",
+   "updated_at": "2026-10-22",
+   "focus": "all",
+   "below_reorder_count": 3,
+   "items": [
+    {
+     "sku": "CBL-1042",
+     "description": "Cable organizer sleeve 1in black",
+     "warehouse": "A",
+     "qty_physical": 340,
+     "qty_virtual": 325,
+     "reorder_point": 50,
+     "price": 12.89,
+     "ratio": 6.8,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-1042",
+     "description": "Cable organizer sleeve 1in black",
+     "warehouse": "B",
+     "qty_physical": 172,
+     "qty_virtual": 172,
+     "reorder_point": 50,
+     "price": 12.89,
+     "ratio": 3.44,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-1043",
+     "description": "Cable organizer sleeve 2in black",
+     "warehouse": "A",
+     "qty_physical": 120,
+     "qty_virtual": 118,
+     "reorder_point": 40,
+     "price": 15.49,
+     "ratio": 3.0,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-1043",
+     "description": "Cable organizer sleeve 2in black",
+     "warehouse": "B",
+     "qty_physical": 85,
+     "qty_virtual": 85,
+     "reorder_point": 40,
+     "price": 15.49,
+     "ratio": 2.125,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-0099",
+     "description": "Cable tie mount black",
+     "warehouse": "A",
+     "qty_physical": 2,
+     "qty_virtual": 2,
+     "reorder_point": 30,
+     "price": 0.89,
+     "ratio": 0.067,
+     "below_reorder": true,
+     "units_short": 28
+    },
+    {
+     "sku": "CBL-0099",
+     "description": "Cable tie mount black",
+     "warehouse": "B",
+     "qty_physical": 60,
+     "qty_virtual": 62,
+     "reorder_point": 30,
+     "price": 0.89,
+     "ratio": 2.0,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-2210",
+     "description": "Split loom tubing 1/2in",
+     "warehouse": "A",
+     "qty_physical": 410,
+     "qty_virtual": 405,
+     "reorder_point": 100,
+     "price": 4.5,
+     "ratio": 4.1,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-2210",
+     "description": "Split loom tubing 1/2in",
+     "warehouse": "B",
+     "qty_physical": 390,
+     "qty_virtual": 390,
+     "reorder_point": 100,
+     "price": 4.75,
+     "ratio": 3.9,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "WRP-0087",
+     "description": "Braided wrap 3/4in",
+     "warehouse": "A",
+     "qty_physical": 58,
+     "qty_virtual": 58,
+     "reorder_point": 20,
+     "price": 7.99,
+     "ratio": 2.9,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "WRP-0087",
+     "description": "Braided wrap 3/4in",
+     "warehouse": "B",
+     "qty_physical": 200,
+     "qty_virtual": 160,
+     "reorder_point": 20,
+     "price": 7.99,
+     "ratio": 10.0,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "WRP-0012",
+     "description": "Spiral wrap 1/4in",
+     "warehouse": "A",
+     "qty_physical": 8,
+     "qty_virtual": 8,
+     "reorder_point": 40,
+     "price": 3.25,
+     "ratio": 0.2,
+     "below_reorder": true,
+     "units_short": 32
+    },
+    {
+     "sku": "WRP-0012",
+     "description": "Spiral wrap 1/4in",
+     "warehouse": "B",
+     "qty_physical": 75,
+     "qty_virtual": 70,
+     "reorder_point": 40,
+     "price": 3.25,
+     "ratio": 1.875,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "DCT-3310",
+     "description": "Wire duct 1x2in gray",
+     "warehouse": "A",
+     "qty_physical": 5,
+     "qty_virtual": 20,
+     "reorder_point": 50,
+     "price": 9.99,
+     "ratio": 0.1,
+     "below_reorder": true,
+     "units_short": 45
+    },
+    {
+     "sku": "DCT-3310",
+     "description": "Wire duct 1x2in gray",
+     "warehouse": "B",
+     "qty_physical": 90,
+     "qty_virtual": 88,
+     "reorder_point": 50,
+     "price": 9.99,
+     "ratio": 1.8,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "HSE-0501",
+     "description": "Heat shrink kit 560pcs",
+     "warehouse": "A",
+     "qty_physical": 44,
+     "qty_virtual": 44,
+     "reorder_point": 15,
+     "price": 9.1,
+     "ratio": 2.933,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "HSE-0501",
+     "description": "Heat shrink kit 560pcs",
+     "warehouse": "B",
+     "qty_physical": 31,
+     "qty_virtual": 31,
+     "reorder_point": 15,
+     "price": 12.5,
+     "ratio": 2.067,
+     "below_reorder": false,
+     "units_short": 0
+    }
+   ]
+  }
+ },
+ {
+  "tool": "show_warehouse_3d",
+  "args": {
+   "focus": "low_stock"
+  },
+  "expected": {
+   "summary": "3 de 16 posiciones por debajo del punto de reposición: CBL-0099 (A): 2 de 30; DCT-3310 (A): 5 de 50; WRP-0012 (A): 8 de 40.",
+   "updated_at": "2026-10-22",
+   "focus": "low_stock",
+   "below_reorder_count": 3,
+   "items": [
+    {
+     "sku": "CBL-1042",
+     "description": "Cable organizer sleeve 1in black",
+     "warehouse": "A",
+     "qty_physical": 340,
+     "qty_virtual": 325,
+     "reorder_point": 50,
+     "price": 12.89,
+     "ratio": 6.8,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-1042",
+     "description": "Cable organizer sleeve 1in black",
+     "warehouse": "B",
+     "qty_physical": 172,
+     "qty_virtual": 172,
+     "reorder_point": 50,
+     "price": 12.89,
+     "ratio": 3.44,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-1043",
+     "description": "Cable organizer sleeve 2in black",
+     "warehouse": "A",
+     "qty_physical": 120,
+     "qty_virtual": 118,
+     "reorder_point": 40,
+     "price": 15.49,
+     "ratio": 3.0,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-1043",
+     "description": "Cable organizer sleeve 2in black",
+     "warehouse": "B",
+     "qty_physical": 85,
+     "qty_virtual": 85,
+     "reorder_point": 40,
+     "price": 15.49,
+     "ratio": 2.125,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-0099",
+     "description": "Cable tie mount black",
+     "warehouse": "A",
+     "qty_physical": 2,
+     "qty_virtual": 2,
+     "reorder_point": 30,
+     "price": 0.89,
+     "ratio": 0.067,
+     "below_reorder": true,
+     "units_short": 28
+    },
+    {
+     "sku": "CBL-0099",
+     "description": "Cable tie mount black",
+     "warehouse": "B",
+     "qty_physical": 60,
+     "qty_virtual": 62,
+     "reorder_point": 30,
+     "price": 0.89,
+     "ratio": 2.0,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-2210",
+     "description": "Split loom tubing 1/2in",
+     "warehouse": "A",
+     "qty_physical": 410,
+     "qty_virtual": 405,
+     "reorder_point": 100,
+     "price": 4.5,
+     "ratio": 4.1,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-2210",
+     "description": "Split loom tubing 1/2in",
+     "warehouse": "B",
+     "qty_physical": 390,
+     "qty_virtual": 390,
+     "reorder_point": 100,
+     "price": 4.75,
+     "ratio": 3.9,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "WRP-0087",
+     "description": "Braided wrap 3/4in",
+     "warehouse": "A",
+     "qty_physical": 58,
+     "qty_virtual": 58,
+     "reorder_point": 20,
+     "price": 7.99,
+     "ratio": 2.9,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "WRP-0087",
+     "description": "Braided wrap 3/4in",
+     "warehouse": "B",
+     "qty_physical": 200,
+     "qty_virtual": 160,
+     "reorder_point": 20,
+     "price": 7.99,
+     "ratio": 10.0,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "WRP-0012",
+     "description": "Spiral wrap 1/4in",
+     "warehouse": "A",
+     "qty_physical": 8,
+     "qty_virtual": 8,
+     "reorder_point": 40,
+     "price": 3.25,
+     "ratio": 0.2,
+     "below_reorder": true,
+     "units_short": 32
+    },
+    {
+     "sku": "WRP-0012",
+     "description": "Spiral wrap 1/4in",
+     "warehouse": "B",
+     "qty_physical": 75,
+     "qty_virtual": 70,
+     "reorder_point": 40,
+     "price": 3.25,
+     "ratio": 1.875,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "DCT-3310",
+     "description": "Wire duct 1x2in gray",
+     "warehouse": "A",
+     "qty_physical": 5,
+     "qty_virtual": 20,
+     "reorder_point": 50,
+     "price": 9.99,
+     "ratio": 0.1,
+     "below_reorder": true,
+     "units_short": 45
+    },
+    {
+     "sku": "DCT-3310",
+     "description": "Wire duct 1x2in gray",
+     "warehouse": "B",
+     "qty_physical": 90,
+     "qty_virtual": 88,
+     "reorder_point": 50,
+     "price": 9.99,
+     "ratio": 1.8,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "HSE-0501",
+     "description": "Heat shrink kit 560pcs",
+     "warehouse": "A",
+     "qty_physical": 44,
+     "qty_virtual": 44,
+     "reorder_point": 15,
+     "price": 9.1,
+     "ratio": 2.933,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "HSE-0501",
+     "description": "Heat shrink kit 560pcs",
+     "warehouse": "B",
+     "qty_physical": 31,
+     "qty_virtual": 31,
+     "reorder_point": 15,
+     "price": 12.5,
+     "ratio": 2.067,
+     "below_reorder": false,
+     "units_short": 0
+    }
+   ]
+  }
+ },
+ {
+  "tool": "show_warehouse_3d",
+  "args": {
+   "warehouse": "A"
+  },
+  "expected": {
+   "summary": "3 de 8 posiciones por debajo del punto de reposición: CBL-0099 (A): 2 de 30; DCT-3310 (A): 5 de 50; WRP-0012 (A): 8 de 40.",
+   "updated_at": "2026-10-22",
+   "focus": "all",
+   "below_reorder_count": 3,
+   "items": [
+    {
+     "sku": "CBL-1042",
+     "description": "Cable organizer sleeve 1in black",
+     "warehouse": "A",
+     "qty_physical": 340,
+     "qty_virtual": 325,
+     "reorder_point": 50,
+     "price": 12.89,
+     "ratio": 6.8,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-1043",
+     "description": "Cable organizer sleeve 2in black",
+     "warehouse": "A",
+     "qty_physical": 120,
+     "qty_virtual": 118,
+     "reorder_point": 40,
+     "price": 15.49,
+     "ratio": 3.0,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-0099",
+     "description": "Cable tie mount black",
+     "warehouse": "A",
+     "qty_physical": 2,
+     "qty_virtual": 2,
+     "reorder_point": 30,
+     "price": 0.89,
+     "ratio": 0.067,
+     "below_reorder": true,
+     "units_short": 28
+    },
+    {
+     "sku": "CBL-2210",
+     "description": "Split loom tubing 1/2in",
+     "warehouse": "A",
+     "qty_physical": 410,
+     "qty_virtual": 405,
+     "reorder_point": 100,
+     "price": 4.5,
+     "ratio": 4.1,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "WRP-0087",
+     "description": "Braided wrap 3/4in",
+     "warehouse": "A",
+     "qty_physical": 58,
+     "qty_virtual": 58,
+     "reorder_point": 20,
+     "price": 7.99,
+     "ratio": 2.9,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "WRP-0012",
+     "description": "Spiral wrap 1/4in",
+     "warehouse": "A",
+     "qty_physical": 8,
+     "qty_virtual": 8,
+     "reorder_point": 40,
+     "price": 3.25,
+     "ratio": 0.2,
+     "below_reorder": true,
+     "units_short": 32
+    },
+    {
+     "sku": "DCT-3310",
+     "description": "Wire duct 1x2in gray",
+     "warehouse": "A",
+     "qty_physical": 5,
+     "qty_virtual": 20,
+     "reorder_point": 50,
+     "price": 9.99,
+     "ratio": 0.1,
+     "below_reorder": true,
+     "units_short": 45
+    },
+    {
+     "sku": "HSE-0501",
+     "description": "Heat shrink kit 560pcs",
+     "warehouse": "A",
+     "qty_physical": 44,
+     "qty_virtual": 44,
+     "reorder_point": 15,
+     "price": 9.1,
+     "ratio": 2.933,
+     "below_reorder": false,
+     "units_short": 0
+    }
+   ]
+  }
+ },
+ {
+  "tool": "show_warehouse_3d",
+  "args": {
+   "warehouse": "B"
+  },
+  "expected": {
+   "summary": "0 de 8 posiciones por debajo del punto de reposición.",
+   "updated_at": "2026-10-22",
+   "focus": "all",
+   "below_reorder_count": 0,
+   "items": [
+    {
+     "sku": "CBL-1042",
+     "description": "Cable organizer sleeve 1in black",
+     "warehouse": "B",
+     "qty_physical": 172,
+     "qty_virtual": 172,
+     "reorder_point": 50,
+     "price": 12.89,
+     "ratio": 3.44,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-1043",
+     "description": "Cable organizer sleeve 2in black",
+     "warehouse": "B",
+     "qty_physical": 85,
+     "qty_virtual": 85,
+     "reorder_point": 40,
+     "price": 15.49,
+     "ratio": 2.125,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-0099",
+     "description": "Cable tie mount black",
+     "warehouse": "B",
+     "qty_physical": 60,
+     "qty_virtual": 62,
+     "reorder_point": 30,
+     "price": 0.89,
+     "ratio": 2.0,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "CBL-2210",
+     "description": "Split loom tubing 1/2in",
+     "warehouse": "B",
+     "qty_physical": 390,
+     "qty_virtual": 390,
+     "reorder_point": 100,
+     "price": 4.75,
+     "ratio": 3.9,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "WRP-0087",
+     "description": "Braided wrap 3/4in",
+     "warehouse": "B",
+     "qty_physical": 200,
+     "qty_virtual": 160,
+     "reorder_point": 20,
+     "price": 7.99,
+     "ratio": 10.0,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "WRP-0012",
+     "description": "Spiral wrap 1/4in",
+     "warehouse": "B",
+     "qty_physical": 75,
+     "qty_virtual": 70,
+     "reorder_point": 40,
+     "price": 3.25,
+     "ratio": 1.875,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "DCT-3310",
+     "description": "Wire duct 1x2in gray",
+     "warehouse": "B",
+     "qty_physical": 90,
+     "qty_virtual": 88,
+     "reorder_point": 50,
+     "price": 9.99,
+     "ratio": 1.8,
+     "below_reorder": false,
+     "units_short": 0
+    },
+    {
+     "sku": "HSE-0501",
+     "description": "Heat shrink kit 560pcs",
+     "warehouse": "B",
+     "qty_physical": 31,
+     "qty_virtual": 31,
+     "reorder_point": 15,
+     "price": 12.5,
+     "ratio": 2.067,
+     "below_reorder": false,
+     "units_short": 0
+    }
+   ]
+  }
+ },
+ {
+  "tool": "get_stock",
+  "args": {
+   "sku": "CBL-0099"
+  },
+  "expected": {
+   "found": true,
+   "sku": "CBL-0099",
+   "description": "Cable tie mount black",
+   "warehouses": [
+    {
+     "warehouse": "A",
+     "qty_physical": 2,
+     "qty_virtual": 2,
+     "reorder_point": 30,
+     "price": 0.89,
+     "updated_at": "2026-10-21",
+     "inventory_value": 1.78
+    },
+    {
+     "warehouse": "B",
+     "qty_physical": 60,
+     "qty_virtual": 62,
+     "reorder_point": 30,
+     "price": 0.89,
+     "updated_at": "2026-10-21",
+     "inventory_value": 53.4
+    }
+   ],
+   "total": {
+    "qty_physical": 62,
+    "inventory_value": 55.18
+   }
+  }
+ },
+ {
+  "tool": "get_stock",
+  "args": {
+   "sku": "CBL-1042"
+  },
+  "expected": {
+   "found": true,
+   "sku": "CBL-1042",
+   "description": "Cable organizer sleeve 1in black",
+   "warehouses": [
+    {
+     "warehouse": "A",
+     "qty_physical": 340,
+     "qty_virtual": 325,
+     "reorder_point": 50,
+     "price": 12.89,
+     "updated_at": "2026-10-22",
+     "inventory_value": 4382.6
+    },
+    {
+     "warehouse": "B",
+     "qty_physical": 172,
+     "qty_virtual": 172,
+     "reorder_point": 50,
+     "price": 12.89,
+     "updated_at": "2026-10-22",
+     "inventory_value": 2217.08
+    }
+   ],
+   "total": {
+    "qty_physical": 512,
+    "inventory_value": 6599.68
+   }
+  }
+ },
+ {
+  "tool": "get_stock",
+  "args": {
+   "sku": "CBL-1043"
+  },
+  "expected": {
+   "found": true,
+   "sku": "CBL-1043",
+   "description": "Cable organizer sleeve 2in black",
+   "warehouses": [
+    {
+     "warehouse": "A",
+     "qty_physical": 120,
+     "qty_virtual": 118,
+     "reorder_point": 40,
+     "price": 15.49,
+     "updated_at": "2026-10-22",
+     "inventory_value": 1858.8
+    },
+    {
+     "warehouse": "B",
+     "qty_physical": 85,
+     "qty_virtual": 85,
+     "reorder_point": 40,
+     "price": 15.49,
+     "updated_at": "2026-10-22",
+     "inventory_value": 1316.65
+    }
+   ],
+   "total": {
+    "qty_physical": 205,
+    "inventory_value": 3175.45
+   }
+  }
+ },
+ {
+  "tool": "get_stock",
+  "args": {
+   "sku": "CBL-2210"
+  },
+  "expected": {
+   "found": true,
+   "sku": "CBL-2210",
+   "description": "Split loom tubing 1/2in",
+   "warehouses": [
+    {
+     "warehouse": "A",
+     "qty_physical": 410,
+     "qty_virtual": 405,
+     "reorder_point": 100,
+     "price": 4.5,
+     "updated_at": "2026-10-22",
+     "inventory_value": 1845.0
+    },
+    {
+     "warehouse": "B",
+     "qty_physical": 390,
+     "qty_virtual": 390,
+     "reorder_point": 100,
+     "price": 4.75,
+     "updated_at": "2026-10-22",
+     "inventory_value": 1852.5
+    }
+   ],
+   "total": {
+    "qty_physical": 800,
+    "inventory_value": 3697.5
+   }
+  }
+ },
+ {
+  "tool": "get_stock",
+  "args": {
+   "sku": "DCT-3310"
+  },
+  "expected": {
+   "found": true,
+   "sku": "DCT-3310",
+   "description": "Wire duct 1x2in gray",
+   "warehouses": [
+    {
+     "warehouse": "A",
+     "qty_physical": 5,
+     "qty_virtual": 20,
+     "reorder_point": 50,
+     "price": 9.99,
+     "updated_at": "2026-10-19",
+     "inventory_value": 49.95
+    },
+    {
+     "warehouse": "B",
+     "qty_physical": 90,
+     "qty_virtual": 88,
+     "reorder_point": 50,
+     "price": 9.99,
+     "updated_at": "2026-10-19",
+     "inventory_value": 899.1
+    }
+   ],
+   "total": {
+    "qty_physical": 95,
+    "inventory_value": 949.05
+   }
+  }
+ },
+ {
+  "tool": "get_stock",
+  "args": {
+   "sku": "HSE-0501"
+  },
+  "expected": {
+   "found": true,
+   "sku": "HSE-0501",
+   "description": "Heat shrink kit 560pcs",
+   "warehouses": [
+    {
+     "warehouse": "A",
+     "qty_physical": 44,
+     "qty_virtual": 44,
+     "reorder_point": 15,
+     "price": 9.1,
+     "updated_at": "2026-10-22",
+     "inventory_value": 400.4
+    },
+    {
+     "warehouse": "B",
+     "qty_physical": 31,
+     "qty_virtual": 31,
+     "reorder_point": 15,
+     "price": 12.5,
+     "updated_at": "2026-10-22",
+     "inventory_value": 387.5
+    }
+   ],
+   "total": {
+    "qty_physical": 75,
+    "inventory_value": 787.9
+   }
+  }
+ },
+ {
+  "tool": "get_stock",
+  "args": {
+   "sku": "WRP-0012"
+  },
+  "expected": {
+   "found": true,
+   "sku": "WRP-0012",
+   "description": "Spiral wrap 1/4in",
+   "warehouses": [
+    {
+     "warehouse": "A",
+     "qty_physical": 8,
+     "qty_virtual": 8,
+     "reorder_point": 40,
+     "price": 3.25,
+     "updated_at": "2026-10-22",
+     "inventory_value": 26.0
+    },
+    {
+     "warehouse": "B",
+     "qty_physical": 75,
+     "qty_virtual": 70,
+     "reorder_point": 40,
+     "price": 3.25,
+     "updated_at": "2026-10-22",
+     "inventory_value": 243.75
+    }
+   ],
+   "total": {
+    "qty_physical": 83,
+    "inventory_value": 269.75
+   }
+  }
+ },
+ {
+  "tool": "get_stock",
+  "args": {
+   "sku": "WRP-0087"
+  },
+  "expected": {
+   "found": true,
+   "sku": "WRP-0087",
+   "description": "Braided wrap 3/4in",
+   "warehouses": [
+    {
+     "warehouse": "A",
+     "qty_physical": 58,
+     "qty_virtual": 58,
+     "reorder_point": 20,
+     "price": 7.99,
+     "updated_at": "2026-10-20",
+     "inventory_value": 463.42
+    },
+    {
+     "warehouse": "B",
+     "qty_physical": 200,
+     "qty_virtual": 160,
+     "reorder_point": 20,
+     "price": 7.99,
+     "updated_at": "2026-10-20",
+     "inventory_value": 1598.0
+    }
+   ],
+   "total": {
+    "qty_physical": 258,
+    "inventory_value": 2061.42
+   }
+  }
+ },
+ {
+  "tool": "get_stock",
+  "args": {
+   "sku": " cbl-1042 ",
+   "warehouse": "B"
+  },
+  "expected": {
+   "found": true,
+   "sku": "CBL-1042",
+   "description": "Cable organizer sleeve 1in black",
+   "warehouses": [
+    {
+     "warehouse": "B",
+     "qty_physical": 172,
+     "qty_virtual": 172,
+     "reorder_point": 50,
+     "price": 12.89,
+     "updated_at": "2026-10-22",
+     "inventory_value": 2217.08
+    }
+   ]
+  }
+ },
+ {
+  "tool": "get_stock",
+  "args": {
+   "sku": "XYZ-9999"
+  },
+  "expected": {
+   "found": false,
+   "sku": "XYZ-9999",
+   "error": "SKU no encontrado"
+  }
+ },
+ {
+  "tool": "list_stock_discrepancies",
+  "args": {},
+  "expected": {
+   "result": [
+    {
+     "sku": "WRP-0087",
+     "warehouse": "B",
+     "qty_physical": 200,
+     "qty_virtual": 160,
+     "diff": 40
+    },
+    {
+     "sku": "CBL-1042",
+     "warehouse": "A",
+     "qty_physical": 340,
+     "qty_virtual": 325,
+     "diff": 15
+    },
+    {
+     "sku": "DCT-3310",
+     "warehouse": "A",
+     "qty_physical": 5,
+     "qty_virtual": 20,
+     "diff": 15
+    },
+    {
+     "sku": "CBL-2210",
+     "warehouse": "A",
+     "qty_physical": 410,
+     "qty_virtual": 405,
+     "diff": 5
+    },
+    {
+     "sku": "WRP-0012",
+     "warehouse": "B",
+     "qty_physical": 75,
+     "qty_virtual": 70,
+     "diff": 5
+    },
+    {
+     "sku": "CBL-1043",
+     "warehouse": "A",
+     "qty_physical": 120,
+     "qty_virtual": 118,
+     "diff": 2
+    },
+    {
+     "sku": "CBL-0099",
+     "warehouse": "B",
+     "qty_physical": 60,
+     "qty_virtual": 62,
+     "diff": 2
+    },
+    {
+     "sku": "DCT-3310",
+     "warehouse": "B",
+     "qty_physical": 90,
+     "qty_virtual": 88,
+     "diff": 2
+    }
+   ]
+  }
+ },
+ {
+  "tool": "list_stock_discrepancies",
+  "args": {
+   "min_diff": 10,
+   "warehouse": "A"
+  },
+  "expected": {
+   "result": [
+    {
+     "sku": "CBL-1042",
+     "warehouse": "A",
+     "qty_physical": 340,
+     "qty_virtual": 325,
+     "diff": 15
+    },
+    {
+     "sku": "DCT-3310",
+     "warehouse": "A",
+     "qty_physical": 5,
+     "qty_virtual": 20,
+     "diff": 15
+    }
+   ]
+  }
+ },
+ {
+  "tool": "list_price_discrepancies",
+  "args": {},
+  "expected": {
+   "result": [
+    {
+     "sku": "HSE-0501",
+     "price_A": 9.1,
+     "price_B": 12.5,
+     "diff": 3.4
+    },
+    {
+     "sku": "CBL-2210",
+     "price_A": 4.5,
+     "price_B": 4.75,
+     "diff": 0.25
+    }
+   ]
+  }
+ },
+ {
+  "tool": "list_low_stock",
+  "args": {},
+  "expected": {
+   "result": [
+    {
+     "sku": "CBL-0099",
+     "warehouse": "A",
+     "qty_physical": 2,
+     "reorder_point": 30,
+     "ratio": 0.067
+    },
+    {
+     "sku": "DCT-3310",
+     "warehouse": "A",
+     "qty_physical": 5,
+     "reorder_point": 50,
+     "ratio": 0.1
+    },
+    {
+     "sku": "WRP-0012",
+     "warehouse": "A",
+     "qty_physical": 8,
+     "reorder_point": 40,
+     "ratio": 0.2
+    },
+    {
+     "sku": "DCT-3310",
+     "warehouse": "B",
+     "qty_physical": 90,
+     "reorder_point": 50,
+     "ratio": 1.8
+    },
+    {
+     "sku": "WRP-0012",
+     "warehouse": "B",
+     "qty_physical": 75,
+     "reorder_point": 40,
+     "ratio": 1.875
+    },
+    {
+     "sku": "CBL-0099",
+     "warehouse": "B",
+     "qty_physical": 60,
+     "reorder_point": 30,
+     "ratio": 2.0
+    },
+    {
+     "sku": "HSE-0501",
+     "warehouse": "B",
+     "qty_physical": 31,
+     "reorder_point": 15,
+     "ratio": 2.067
+    },
+    {
+     "sku": "CBL-1043",
+     "warehouse": "B",
+     "qty_physical": 85,
+     "reorder_point": 40,
+     "ratio": 2.125
+    },
+    {
+     "sku": "WRP-0087",
+     "warehouse": "A",
+     "qty_physical": 58,
+     "reorder_point": 20,
+     "ratio": 2.9
+    },
+    {
+     "sku": "HSE-0501",
+     "warehouse": "A",
+     "qty_physical": 44,
+     "reorder_point": 15,
+     "ratio": 2.933
+    }
+   ]
+  }
+ },
+ {
+  "tool": "list_low_stock",
+  "args": {
+   "limit": 3
+  },
+  "expected": {
+   "result": [
+    {
+     "sku": "CBL-0099",
+     "warehouse": "A",
+     "qty_physical": 2,
+     "reorder_point": 30,
+     "ratio": 0.067
+    },
+    {
+     "sku": "DCT-3310",
+     "warehouse": "A",
+     "qty_physical": 5,
+     "reorder_point": 50,
+     "ratio": 0.1
+    },
+    {
+     "sku": "WRP-0012",
+     "warehouse": "A",
+     "qty_physical": 8,
+     "reorder_point": 40,
+     "ratio": 0.2
+    }
+   ]
+  }
+ }
+]

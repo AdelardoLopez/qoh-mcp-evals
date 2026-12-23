@@ -1,0 +1,3 @@
+-r requirements.txt
+# MCP Apps (mcp.server.apps) existe desde el SDK 2.0
+mcp>=2.3

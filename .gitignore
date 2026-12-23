@@ -6,3 +6,6 @@ __pycache__/
 # Las ejecuciones locales no se suben; solo las citadas en el README
 results/*
 !results/published/
+
+node_modules/
+.wrangler/

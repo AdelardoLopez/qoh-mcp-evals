@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "qoh-mcp-3d",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // La vista y el CSV se empaquetan tal cual: una sola fuente de verdad para Python y para el Worker.
+  "rules": [{ "type": "Text", "globs": ["**/*.html", "**/*.csv"], "fallthrough": false }]
+}
