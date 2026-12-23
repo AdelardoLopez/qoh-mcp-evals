@@ -69,7 +69,7 @@ def test_end_to_end():
     assert by_id["Q16"]["passed"] and by_id["Q16"]["tool_ok"]
 
     # El MCP devolvió datos reales del snapshot
-    assert any('"found": false' in o for o in outputs)    # XYZ-9999 no existe
+    assert any(json.loads(o).get("found") is False for o in outputs if o.startswith("{"))    # XYZ-9999 no existe
     disc = json.loads(by_id["Q16"]["calls"][0]["output"])
     disc = disc.get("result", disc) if isinstance(disc, dict) else disc
     assert disc[0]["sku"] == "WRP-0087" and disc[0]["warehouse"] == "B"
